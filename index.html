@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HomePilot — Wi-Fi Appliance Controller</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="app">
+
+  <!-- ── Header ─────────────────────────────────── -->
+  <header class="header">
+    <div class="brand">
+      <div class="brand-icon">⌂</div>
+      <div class="brand-text">
+        <h1>HomePilot</h1>
+        <p>WI-FI HOME APPLIANCE CONTROLLER · ESP8266 NODEMCU</p>
+      </div>
+    </div>
+    <div class="conn-area">
+      <div class="conn-badge disconnected" id="conn-badge">
+        <div class="dot disconnected" id="conn-dot"></div>
+        <span class="conn-label" id="conn-label">Offline</span>
+        <span class="conn-ip" id="conn-ip"></span>
+      </div>
+      <button class="btn-connect" id="conn-btn" onclick="connect()">
+        Connect to ESP8266
+      </button>
+    </div>
+  </header>
+
+  <!-- ── Stats Row ──────────────────────────────── -->
+  <div class="stats">
+    <div class="stat-card">
+      <div class="stat-val green" id="stat-on">0</div>
+      <div class="stat-lbl">Active</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val" id="stat-watts">0W</div>
+      <div class="stat-lbl">Load</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val" id="stat-rt">--</div>
+      <div class="stat-lbl">Response</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val" id="stat-uptime">00:00:00</div>
+      <div class="stat-lbl">Uptime</div>
+    </div>
+  </div>
+
+  <!-- ── Master Controls ────────────────────────── -->
+  <div class="master-bar">
+    <div class="master-info">
+      <h3>Master Control</h3>
+      <p>Toggle all relay channels simultaneously</p>
+    </div>
+    <div class="master-btns">
+      <button class="btn-master all-on"  onclick="masterOn()">▶ All ON</button>
+      <button class="btn-master all-off" onclick="masterOff()">■ All OFF</button>
+    </div>
+  </div>
+
+  <!-- ── Appliance Grid ─────────────────────────── -->
+  <div class="section-label">Appliance Controls</div>
+  <div class="grid" id="grid"></div>
+
+  <!-- ── Activity Log ───────────────────────────── -->
+  <div class="section-label">Activity Log</div>
+  <div class="log-panel">
+    <div class="log-head">
+      <div class="log-title">
+        <div class="live-dot"></div>
+        System Log
+      </div>
+      <button class="btn-clear" onclick="clearLog()">Clear</button>
+    </div>
+    <div class="log-body" id="log-body"></div>
+    <div class="log-foot">
+      <span id="log-foot-left">Awaiting connection...</span>
+      <span id="log-rt-display"></span>
+    </div>
+  </div>
+
+  <!-- ── Footer ─────────────────────────────────── -->
+  <footer class="footer">
+    <div class="footer-left">
+      HomePilot v1.0 &nbsp;·&nbsp; ESP8266 NodeMCU &nbsp;·&nbsp; HTTP over Wi-Fi<br>
+      Final Year Project &nbsp;·&nbsp; Dept. of Computer Science &nbsp;·&nbsp; University of Benin
+    </div>
+    <div class="footer-right" id="footer-ip">
+      IP: —<br>Port: 80
+    </div>
+  </footer>
+
+</div>
+
+<!-- Toast notification -->
+<div id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
